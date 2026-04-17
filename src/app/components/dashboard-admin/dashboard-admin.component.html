@@ -1,0 +1,123 @@
+<div class="dashboard-wrapper" #dashboardContent>
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div>
+        <h1>EduPortal Dashboard</h1>
+        <span class="subtitle">Panel de Administración</span>
+      </div>
+      <div class="header-actions">
+       
+        <button class="action-btn" (click)="exportPDF()" aria-label="Exportar a PDF">
+          <i class="bi bi-file-earmark-arrow-down"></i>
+        </button>
+        <div class="user-info">
+          <span>Administrador</span>
+          <i class="bi bi-person-circle"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error">
+    <i class="bi bi-exclamation-triangle"></i>
+    <p>{{ error }}</p>
+    <button class="action-btn" (click)="refreshData()">Reintentar</button>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!loading && !error" class="dashboard-content">
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <i class="bi bi-people"></i>
+        <div>
+          <h3>{{ totalEstudiantes }}</h3>
+          <p>Estudiantes</p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <i class="bi bi-file-earmark-text"></i>
+        <div>
+          <h3>{{ totalInscripciones }}</h3>
+          <p>Inscripciones</p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <i class="bi bi-book"></i>
+        <div>
+          <h3>{{ totalNiveles }}</h3>
+          <p>Niveles</p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <i class="bi bi-star"></i>
+        <div>
+          <h3>{{ promedioGeneral }}</h3>
+          <p>Promedio General</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="periodo">Período</label>
+        <select id="periodo" [(ngModel)]="selectedPeriodo" (change)="applyFilter()">
+          <option [ngValue]="null">Todos</option>
+          <option *ngFor="let periodo of periodos" [ngValue]="periodo.idPeriodo">{{ periodo.descripcion }}</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="nivel">Nivel</label>
+        <select id="nivel" [(ngModel)]="selectedNivel" (change)="applyFilter()">
+          <option [ngValue]="null">Todos</option>
+          <option *ngFor="let nivel of niveles" [ngValue]="nivel.idNivel">{{ nivel.descripcionNivel }}</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="grado">Grado</label>
+        <select id="grado" [(ngModel)]="selectedGrado" (change)="applyFilter()">
+          <option [ngValue]="null">Todos</option>
+          <option *ngFor="let grado of uniqueGrados" [ngValue]="grado">
+            {{ grado }}
+          </option>
+        </select>
+      </div>
+      <button class="action-btn" (click)="refreshData()">
+        <i class="bi bi-arrow-repeat"></i> Actualizar
+      </button>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Notas por Asignatura</h3>
+        <canvas #gradesChart id="gradesChart" class="chart-canvas"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Estado de Inscripciones</h3>
+        <canvas #enrollmentChart id="enrollmentChart" class="chart-canvas"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Distribución por Género</h3>
+        <canvas #genderChart id="genderChart" class="chart-canvas"></canvas>
+      </div>
+    
+    </div>
+
+   
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>© 2025 EduPortal - Todos los derechos reservados</p>
+      <p>Última actualización: 04:36 PM -05, Miércoles, 14 de Mayo de 2025</p>
+    </footer>
+  </div>
+</div>  

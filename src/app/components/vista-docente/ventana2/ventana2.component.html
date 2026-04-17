@@ -1,0 +1,62 @@
+<div class="perfil-container" *ngIf="docente?.docente">
+  <!-- Notification Area -->
+  <div class="alert alert-success" *ngIf="mensajeExito" role="alert">
+    {{ mensajeExito }}
+    <button type="button" class="btn-close float-end" (click)="cerrarMensaje()"></button>
+  </div>
+
+  <div class="perfil-header">
+    <h2><i class="fas fa-chalkboard-teacher"></i> Perfil del Docente</h2>
+  </div>
+
+  <div class="perfil-body">
+    <!-- Información del docente -->
+    <div class="info" *ngIf="!editando">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Nombre:</strong> {{ docente.docente.nombres }} {{ docente.docente.apellidos }}</p>
+          <p><strong>Documento:</strong> {{ docente.docente.documentoIdentidad }}</p>
+          <p><strong>Email:</strong> {{ docente.docente.email }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Fecha de Nacimiento:</strong> {{ docente.docente.fechaNacimiento | date:'mediumDate' }}</p>
+          <p><strong>Ciudad:</strong> {{ docente.docente.ciudad }}</p>
+          <p><strong>Teléfono:</strong> {{ docente.docente.numeroTelefono }}</p>
+        </div>
+      </div>
+      <p><strong>Activo:</strong>
+        <span class="badge" [ngClass]="{ 'bg-success': docente.docente.activo, 'bg-danger': !docente.docente.activo }">
+          {{ docente.docente.activo ? 'Sí' : 'No' }}
+        </span>
+      </p>
+      <button class="btn btn-dark mt-3" (click)="habilitarEdicion()">
+        <i class="fas fa-edit"></i> Actualizar Información
+      </button>
+    </div>
+
+    <!-- Modo edición del perfil -->
+    <div class="info edit-mode" *ngIf="editando">
+      <div class="row">
+        <div class="col-md-6">
+          <input type="text" [(ngModel)]="docente.docente.nombres" class="form-control" placeholder="Nombre">
+          <input type="text" [(ngModel)]="docente.docente.apellidos" class="form-control mt-2" placeholder="Apellido">
+          <input type="text" [(ngModel)]="docente.docente.documentoIdentidad" class="form-control mt-2" placeholder="Documento">
+        </div>
+        <div class="col-md-6">
+          <input type="email" [(ngModel)]="docente.docente.email" class="form-control" placeholder="Email">
+          <input type="date" [(ngModel)]="docente.docente.fechaNacimiento" class="form-control mt-2" placeholder="Fecha de Nacimiento">
+          <input type="text" [(ngModel)]="docente.docente.ciudad" class="form-control mt-2" placeholder="Ciudad">
+          <input type="tel" [(ngModel)]="docente.docente.numeroTelefono" class="form-control mt-2" placeholder="Teléfono">
+        </div>
+      </div>
+      <div class="text-end mt-3">
+        <button class="btn btn-success me-2" (click)="guardarCambios()">
+          <i class="fas fa-save"></i> Guardar
+        </button>
+        <button class="btn btn-danger" (click)="cancelarEdicion()">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

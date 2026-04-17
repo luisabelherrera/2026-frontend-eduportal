@@ -1,0 +1,77 @@
+.factura-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.factura-header {
+  text-align: center;
+}
+
+.factura-info {
+  margin-bottom: 20px;
+}
+
+.factura-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.factura-table th, .factura-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.factura-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.total-label {
+  text-align: right;
+}
+
+.mensaje {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+}
+
+.feedback {
+  text-align: center;
+  color: #333;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-save, .btn-pdf, .btn-local-pdf, .btn-volver {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-save {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-pdf, .btn-local-pdf {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-volver {
+  background-color: #6c757d;
+  color: white;
+}

@@ -1,0 +1,61 @@
+<div class="perfil-container" *ngIf="estudiante?.estudiante">
+  <!-- Notification Area -->
+  <div class="alert alert-success" *ngIf="mensajeExito" role="alert">
+    {{ mensajeExito }}
+    <button type="button" class="btn-close float-end" (click)="cerrarMensaje()"></button>
+  </div>
+
+  <div class="perfil-header">
+    <h2><i class="fas fa-user-circle"></i> Perfil del Estudiante</h2>
+  </div>
+
+  <div class="perfil-body">
+    <!-- Información del estudiante -->
+    <div class="info" *ngIf="!editando">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Nombre:</strong> {{ estudiante.estudiante.nombres }} {{ estudiante.estudiante.apellidos }}</p>
+          <p><strong>Documento:</strong> {{ estudiante.estudiante.documentoIdentidad }}</p>
+          <p><strong>Código:</strong> {{ estudiante.estudiante.codigo }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Fecha de Nacimiento:</strong> {{ estudiante.estudiante.fechaNacimiento }}</p>
+          <p><strong>Sexo:</strong> {{ estudiante.estudiante.sexo }}</p>
+          <p><strong>Ciudad:</strong> {{ estudiante.estudiante.ciudad }}</p>
+        </div>
+      </div>
+      <p><strong>Dirección:</strong> {{ estudiante.estudiante.direccion }}</p>
+      <p><strong>Activo:</strong>
+        <span class="badge" [ngClass]="{ 'bg-success': estudiante.estudiante.activo, 'bg-danger': !estudiante.estudiante.activo }">
+          {{ estudiante.estudiante.activo ? 'Sí' : 'No' }}
+        </span>
+      </p>
+      <button class="btn btn-dark mt-3" (click)="habilitarEdicion()">
+        <i class="fas fa-edit"></i> Actualizar Información
+      </button>
+    </div>
+
+    <!-- Modo edición -->
+    <div class="info edit-mode" *ngIf="editando">
+      <div class="row">
+        <div class="col-md-6">
+          <input type="text" [(ngModel)]="estudiante.estudiante.nombres" class="form-control" placeholder="Nombre">
+          <input type="text" [(ngModel)]="estudiante.estudiante.apellidos" class="form-control mt-2" placeholder="Apellido">
+          <input type="text" [(ngModel)]="estudiante.estudiante.documentoIdentidad" class="form-control mt-2" placeholder="Documento">
+        </div>
+        <div class="col-md-6">
+          <input type="text" [(ngModel)]="estudiante.estudiante.ciudad" class="form-control" placeholder="Ciudad">
+          <input type="text" [(ngModel)]="estudiante.estudiante.direccion" class="form-control mt-2" placeholder="Dirección">
+        </div>
+      </div>
+      <div class="text-end mt-3">
+        <button class="btn btn-success me-2" (click)="guardarCambios()">
+          <i class="fas fa-save"></i> Guardar
+        </button>
+        <button class="btn btn-danger" (click)="cancelarEdicion()">
+          <i class="fas fa-times"></i> Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

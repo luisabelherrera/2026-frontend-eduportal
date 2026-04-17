@@ -1,0 +1,469 @@
+// Variables del Home (reutilizadas)
+$primary-color: #3f51b5;    // Azul principal
+$secondary-color: #ff4081;  // Rosa secundario
+$accent-color: #00bcd4;     // Cian de acento
+$text-color: #2d2d2d;       // Texto oscuro
+$light-text: #fff;          // Texto claro
+$dark-text: #1a1a1a;        // Texto más oscuro
+$light-bg: #f8fafc;         // Fondo claro
+$shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+$transition: all 0.3s ease;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  gap: 30px; /* Espacio entre botones y tarjeta */
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('/assets/img/th.jpg') no-repeat center center fixed;
+  background-size: cover;
+  filter: blur(8px) brightness(0.85); /* Fondo visible pero suave */
+  z-index: -1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  min-height: 580px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: $shadow;
+  position: relative;
+  border: 2px solid lighten($primary-color, 40%); /* Borde azul claro */
+}
+
+.login-right {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+}
+
+.sign-in-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: $primary-color; /* Azul del home */
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: 'Poppins', sans-serif;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.sign-in-subtitle {
+  font-size: 16px;
+  color: lighten($text-color, 20%);
+  text-align: center;
+  margin-bottom: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-style: italic; /* Toque amigable */
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: $primary-color;
+  font-family: 'Poppins', sans-serif;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-container mat-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $accent-color; /* Cian del home */
+  font-size: 20px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid lighten($primary-color, 40%);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+  background-color: $light-bg;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: $primary-color;
+  box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.2); /* Sombra azul suave */
+}
+
+.input-field::placeholder {
+  color: lighten($text-color, 30%);
+}
+
+.remember-forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: $text-color;
+  font-family: 'Poppins', sans-serif;
+}
+
+.remember-forgot .forgot a {
+  color: $secondary-color; /* Rosa del home */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.remember-forgot .forgot a:hover {
+  color: darken($secondary-color, 10%);
+  text-decoration: underline;
+}
+
+.error-message {
+  color: $secondary-color; /* Rosa para errores */
+  font-size: 12px;
+  margin-top: 5px;
+  display: block;
+  font-family: 'Poppins', sans-serif;
+}
+
+.error-alert {
+  background-color: lighten($secondary-color, 45%);
+  color: darken($secondary-color, 10%);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border-left: 3px solid $secondary-color;
+  font-family: 'Poppins', sans-serif;
+}
+
+.sign-in-button {
+  width: 100%;
+  padding: 14px;
+  background-color: $primary-color; /* Azul del home */
+  color: $light-text;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+  box-shadow: $shadow;
+}
+
+.sign-in-button:hover {
+  background-color: darken($primary-color, 10%);
+  transform: translateY(-2px);
+}
+
+.sign-in-button:disabled {
+  background-color: lighten($primary-color, 30%);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.create-account {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: lighten($text-color, 20%);
+  font-family: 'Poppins', sans-serif;
+}
+
+.create-account p {
+  margin: 0;
+}
+
+.divider {
+  height: 1px;
+  background-color: lighten($primary-color, 45%);
+  margin: 25px 0;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 12px;
+  color: lighten($text-color, 30%);
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Botones Laterales */
+.back-button, .info-button {
+  padding: 12px;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  z-index: 1;
+  box-shadow: $shadow;
+}
+
+.back-button {
+  background-color: $accent-color; /* Cian del home */
+  color: $light-text;
+  animation: bounceLeft 2s infinite ease-in-out;
+}
+
+.back-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 188, 212, 0.3);
+}
+
+.info-button {
+  background-color: $primary-color; /* Azul del home */
+  color: $light-text;
+  animation: bounceRight 2s infinite ease-in-out;
+}
+
+.info-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(63, 81, 181, 0.3);
+}
+
+.back-button mat-icon, .info-button mat-icon {
+  font-size: 26px;
+}
+
+/* Animaciones de Botones */
+@keyframes bounceLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+
+@keyframes bounceRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  background-color: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: $shadow;
+  overflow: hidden;
+  border: 1px solid lighten($primary-color, 40%);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: $light-bg;
+  border-bottom: 1px solid lighten($primary-color, 45%);
+}
+
+.modal-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: $primary-color;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-header .close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: $text-color;
+  transition: color 0.3s;
+}
+
+.modal-header .close-button:hover {
+  color: $primary-color;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-body p {
+  margin: 0 0 15px;
+  color: lighten($text-color, 20%);
+  font-size: 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-body textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid lighten($primary-color, 40%);
+  border-radius: 8px;
+  resize: vertical;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  background-color: $light-bg;
+  transition: border-color 0.3s;
+}
+
+.modal-body textarea:focus {
+  outline: none;
+  border-color: $primary-color;
+}
+
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid lighten($primary-color, 45%);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-footer button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.modal-footer .cancel-button {
+  background-color: $light-bg;
+  color: $text-color;
+  border: 1px solid lighten($primary-color, 40%);
+}
+
+.modal-footer .cancel-button:hover {
+  background-color: darken($light-bg, 5%);
+  transform: translateY(-1px);
+}
+
+.modal-footer .send-button {
+  background-color: $primary-color;
+  color: $light-text;
+  border: none;
+}
+
+.modal-footer .send-button:hover {
+  background-color: darken($primary-color, 10%);
+  transform: translateY(-1px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+    padding: 30px 15px;
+    gap: 20px;
+  }
+
+  .login-card {
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .login-right {
+    padding: 30px;
+  }
+
+  .sign-in-title {
+    font-size: 24px;
+  }
+
+  .back-button, .info-button {
+    width: 50px;
+    height: 50px;
+  }
+
+  .back-button mat-icon, .info-button mat-icon {
+    font-size: 22px;
+  }
+}.login-container {
+	transition: all 0.3s ease-in-out;
+  }
+  
+  .back-button {
+	transition: transform 0.3s ease-in-out;
+	&:hover {
+	  transform: scale(1.1);
+	}
+  }
+  
+  .modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+  }
+  .sign-in-button {
+	transition: all 0.3s ease-in-out;
+	&:hover {
+	  transform: scale(1.05);
+	  opacity: 0.9;
+	}
+	&:disabled {
+	  opacity: 0.6;
+	  cursor: not-allowed;
+	}
+  }
+  
+  .login-container {
+	transition: all 0.3s ease-in-out;
+  }
+  .modal-container {
+	transition: all 0.3s ease-in-out;
+  }

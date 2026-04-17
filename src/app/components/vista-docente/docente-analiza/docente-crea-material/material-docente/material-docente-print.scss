@@ -1,0 +1,81 @@
+@media print {
+  /* Estilos específicos para impresión */
+  .print-mode {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    color: black;
+    font-family: 'Segoe UI', 'Calibri', sans-serif;
+    font-size: 12pt;
+  }
+
+  .print-mode .apa-cover-page {
+    text-align: center;
+    page-break-after: always;
+  }
+
+  .print-mode .running-head {
+    position: fixed;
+    top: 12.7mm;
+    left: 25.4mm;
+    font-size: 10pt;
+    text-transform: uppercase;
+  }
+
+  .print-mode .page-number {
+    position: fixed;
+    top: 12.7mm;
+    right: 25.4mm;
+    font-size: 10pt;
+  }
+
+  .print-mode .report-content {
+    page-break-after: always;
+  }
+
+  .print-mode .report-content:last-child {
+    page-break-after: avoid;
+  }
+
+  .print-mode .references-page {
+    page-break-before: always;
+  }
+
+  .print-mode .charts-section {
+    page-break-inside: avoid;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    background-color: #f9f9f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .print-mode .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    page-break-inside: avoid;
+  }
+
+  .print-mode .chart-item {
+    page-break-inside: avoid;
+    background-color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  .print-mode canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

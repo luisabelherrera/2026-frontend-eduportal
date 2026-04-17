@@ -1,0 +1,270 @@
+// Variables
+$font-serif: "Times New Roman", Times, serif;
+$font-sans: Arial, Helvetica, sans-serif;
+$color-text: #000000;
+$color-light-bg: #ffffff;
+$color-border: #cccccc;
+$spacing-base: 1rem;
+
+// Base styles (visible in browser only)
+.container {
+  max-width: 8.5in;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: $color-light-bg;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: $font-sans;
+}
+
+// Loading spinner
+.flex.flex-col.items-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+
+  .spinner-border {
+    width: 2rem;
+    height: 2rem;
+    border: 0.25rem solid #3b82f6;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: #6b7280;
+  }
+}
+
+// Error alert
+.alert-danger {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border-radius: 4px;
+}
+
+// Action buttons
+.text-center.my-4 {
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.btn-print {
+      background-color: #2563eb;
+      color: white;
+
+      &:hover {
+        background-color: #1d4ed8;
+      }
+    }
+
+    &.btn-back {
+      background-color: #6b7280;
+      color: white;
+
+      &:hover {
+        background-color: #4b5563;
+      }
+    }
+  }
+}
+
+// APA Style Report (for both screen and print)
+#print-content {
+  font-family: $font-serif;
+  line-height: 2;
+  color: $color-text;
+
+  // Header
+  .header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: none;
+
+    h1 {
+      font-size: 16pt;
+      font-weight: bold;
+      text-transform: none;
+      letter-spacing: normal;
+      margin: 0;
+    }
+  }
+
+  // Main content
+  .content-grid {
+    display: block;
+
+    section {
+      margin-bottom: 1.5rem;
+      background-color: transparent;
+      padding: 0;
+      box-shadow: none;
+      border-radius: 0;
+
+      h4 {
+        font-size: 14pt;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        text-align: left;
+        border-bottom: 1px solid $color-border;
+        padding-bottom: 0.25rem;
+      }
+
+      p {
+        margin: 0.5rem 0;
+        font-size: 12pt;
+
+        strong {
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+// Print styles
+@media print {
+  @page {
+    size: letter;
+    margin: 1in;
+  }
+
+  body {
+    background-color: white;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    background-color: white;
+  }
+
+  #print-content {
+    font-family: $font-serif !important;
+    font-size: 12pt;
+    line-height: 2;
+
+    .header {
+      position: relative;
+
+      &::after {
+        content: "Running head: BOLETÍN DE CALIFICACIÓN";
+        position: absolute;
+        top: -0.5in;
+        left: 0;
+        font-size: 10pt;
+      }
+
+      h1 {
+        margin-top: 1in;
+        text-align: center;
+      }
+    }
+
+    .content-grid {
+      section {
+        page-break-inside: avoid;
+
+        h4 {
+          font-weight: bold;
+          font-size: 12pt;
+        }
+
+        p {
+          text-indent: 0.5in;
+        }
+      }
+    }
+  }
+
+  // Hide non-printable elements
+  .flex.flex-col.items-center,
+  .alert-danger,
+  .text-center.my-4,
+  .logo {
+    display: none !important;
+  }
+}
+
+// APA-specific styles for the report
+.apa-report {
+  // Student information block
+  .student-info {
+    margin: 1rem 0 2rem;
+    text-align: center;
+
+    p {
+      margin: 0;
+      line-height: 1.5;
+    }
+  }
+
+  // Abstract-like summary
+  .summary {
+    margin-bottom: 2rem;
+
+    h4 {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    p {
+      text-indent: 0.5in;
+    }
+  }
+
+  // Main content sections
+  .section {
+    margin-bottom: 1.5rem;
+
+    h4 {
+      font-weight: bold;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+
+      th, td {
+        padding: 0.5rem;
+        text-align: left;
+        border-bottom: 1px solid $color-border;
+      }
+
+      th {
+        font-weight: bold;
+      }
+    }
+  }
+
+  // Page number
+  .page-number {
+    position: fixed;
+    top: 0.5in;
+    right: 1in;
+    font-size: 12pt;
+  }
+}

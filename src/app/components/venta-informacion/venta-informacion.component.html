@@ -1,0 +1,421 @@
+<div class="page-container">
+  <!-- Header Animado -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <div class="earth-container">
+          <div class="earth">
+            <div class="earth-loader"> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M29.4,-17.4C33.1,1.8,27.6,16.1,11.5,31.6C-4.7,47,-31.5,63.6,-43,56C-54.5,48.4,-50.7,16.6,-41,-10.9C-31.3,-38.4,-15.6,-61.5,-1.4,-61C12.8,-60.5,25.7,-36.5,29.4,-17.4Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M31.7,-55.8C40.3,-50,45.9,-39.9,49.7,-29.8C53.5,-19.8,55.5,-9.9,53.1,-1.4C50.6,7.1,43.6,14.1,41.8,27.6C40.1,41.1,43.4,61.1,37.3,67C31.2,72.9,15.6,64.8,1.5,62.2C-12.5,59.5,-25,62.3,-31.8,56.7C-38.5,51.1,-39.4,37.2,-49.3,26.3C-59.1,15.5,-78,7.7,-77.6,0.2C-77.2,-7.2,-57.4,-14.5,-49.3,-28.4C-41.2,-42.4,-44.7,-63,-38.5,-70.1C-32.2,-77.2,-16.1,-70.8,-2.3,-66.9C11.6,-63,23.1,-61.5,31.7,-55.8Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M30.6,-49.2C42.5,-46.1,57.1,-43.7,67.6,-35.7C78.1,-27.6,84.6,-13.8,80.3,-2.4C76.1,8.9,61.2,17.8,52.5,29.1C43.8,40.3,41.4,53.9,33.7,64C26,74.1,13,80.6,2.2,76.9C-8.6,73.1,-17.3,59,-30.6,52.1C-43.9,45.3,-61.9,45.7,-74.1,38.2C-86.4,30.7,-92.9,15.4,-88.6,2.5C-84.4,-10.5,-69.4,-20.9,-60.7,-34.6C-52.1,-48.3,-49.8,-65.3,-40.7,-70C-31.6,-74.8,-15.8,-67.4,-3.2,-61.8C9.3,-56.1,18.6,-52.3,30.6,-49.2Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M39.4,-66C48.6,-62.9,51.9,-47.4,52.9,-34.3C53.8,-21.3,52.4,-10.6,54.4,1.1C56.3,12.9,61.7,25.8,57.5,33.2C53.2,40.5,39.3,42.3,28.2,46C17,49.6,8.5,55.1,1.3,52.8C-5.9,50.5,-11.7,40.5,-23.6,37.2C-35.4,34,-53.3,37.5,-62,32.4C-70.7,27.4,-70.4,13.7,-72.4,-1.1C-74.3,-15.9,-78.6,-31.9,-73.3,-43C-68.1,-54.2,-53.3,-60.5,-39.5,-60.9C-25.7,-61.4,-12.9,-56,1.1,-58C15.1,-59.9,30.2,-69.2,39.4,-66Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <span>{{ institutionName }}</span>
+      </a>
+      <nav class="desktop-nav">
+        <ul class="nav-list">
+          <li>
+            <a [routerLink]="'/inicio'" [class.active]="selectedSection === 'noticias'" (click)="smoothScrollToTop()">
+              Inicio
+            </a>
+          </li>
+         
+          <li>
+            <a [routerLink]="'/Explora'" (click)="smoothScrollToTop()">
+              Explora
+            </a>
+          </li>
+          <li>
+            <a [routerLink]="'/consultar-precios'" (click)="smoothScrollToTop()">
+              Precios
+            </a>
+          </li> 
+          <li>
+            <a [routerLink]="'/ventana-informacion-public'" (click)="smoothScrollToTop()">
+              Institución
+            </a>
+          </li>
+          <li class="auth-button">
+            <a (click)="irAOtraVentana()" class="btn-login">Iniciar Sesión</a>
+          </li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" aria-label="Menu">
+        <i class="material-icons">{{ isMobileMenuOpen ? 'close' : 'menu' }}</i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" *ngIf="isMobileMenuOpen">
+    <div class="mobile-menu-header">
+      <a href="#" class="logo">
+        <div class="earth-container">
+          <div class="earth">
+            <div class="earth-loader"> 
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M29.4,-17.4C33.1,1.8,27.6,16.1,11.5,31.6C-4.7,47,-31.5,63.6,-43,56C-54.5,48.4,-50.7,16.6,-41,-10.9C-31.3,-38.4,-15.6,-61.5,-1.4,-61C12.8,-60.5,25.7,-36.5,29.4,-17.4Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M31.7,-55.8C40.3,-50,45.9,-39.9,49.7,-29.8C53.5,-19.8,55.5,-9.9,53.1,-1.4C50.6,7.1,43.6,14.1,41.8,27.6C40.1,41.1,43.4,61.1,37.3,67C31.2,72.9,15.6,64.8,1.5,62.2C-12.5,59.5,-25,62.3,-31.8,56.7C-38.5,51.1,-39.4,37.2,-49.3,26.3C-59.1,15.5,-78,7.7,-77.6,0.2C-77.2,-7.2,-57.4,-14.5,-49.3,-28.4C-41.2,-42.4,-44.7,-63,-38.5,-70.1C-32.2,-77.2,-16.1,-70.8,-2.3,-66.9C11.6,-63,23.1,-61.5,31.7,-55.8Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M30.6,-49.2C42.5,-46.1,57.1,-43.7,67.6,-35.7C78.1,-27.6,84.6,-13.8,80.3,-2.4C76.1,8.9,61.2,17.8,52.5,29.1C43.8,40.3,41.4,53.9,33.7,64C26,74.1,13,80.6,2.2,76.9C-8.6,73.1,-17.3,59,-30.6,52.1C-43.9,45.3,-61.9,45.7,-74.1,38.2C-86.4,30.7,-92.9,15.4,-88.6,2.5C-84.4,-10.5,-69.4,-20.9,-60.7,-34.6C-52.1,-48.3,-49.8,-65.3,-40.7,-70C-31.6,-74.8,-15.8,-67.4,-3.2,-61.8C9.3,-56.1,18.6,-52.3,30.6,-49.2Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                <path
+                  transform="translate(100 100)"
+                  d="M39.4,-66C48.6,-62.9,51.9,-47.4,52.9,-34.3C53.8,-21.3,52.4,-10.6,54.4,1.1C56.3,12.9,61.7,25.8,57.5,33.2C53.2,40.5,39.3,42.3,28.2,46C17,49.6,8.5,55.1,1.3,52.8C-5.9,50.5,-11.7,40.5,-23.6,37.2C-35.4,34,-53.3,37.5,-62,32.4C-70.7,27.4,-70.4,13.7,-72.4,-1.1C-74.3,-15.9,-78.6,-31.9,-73.3,-43C-68.1,-54.2,-53.3,-60.5,-39.5,-60.9C-25.7,-61.4,-12.9,-56,1.1,-58C15.1,-59.9,30.2,-69.2,39.4,-66Z"
+                  fill="#7CC133"
+                ></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <span>{{ institutionName }}</span>
+      </a>
+    </div>
+    <nav>
+     <ul class="mobile-nav-list">
+        <li><a [routerLink]="'/inicio'" (click)="toggleMobileMenu()">Inicio</a></li>
+        <li><a [routerLink]="'/Explora'"  (click)="libro(); toggleMobileMenu()">Explora</a></li>
+        <li><a [routerLink]="'/consultar-precios'" (click)="accion4(); toggleMobileMenu()">Precios</a></li>
+        <li><a [routerLink]="'/ventana-informacion-public'" (click)="scrollToFeatures(); toggleMobileMenu()">Institución</a></li>
+        <li><a (click)="irAOtraVentana(); toggleMobileMenu()" class="btn-login">Iniciar Sesión</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>¡Bienvenidos a {{ institutionName }}! <span class="emoji">📚✨</span></h1>
+        <p>Tu aventura escolar comienza aquí</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" (click)="scrollToFeatures()" onclick="document.querySelector('#features')?.scrollIntoView({ behavior: 'smooth' })">¡Lo que ofrecemos! <span class="emoji">🚀</span></a>
+          <a class="btn btn-secondary" (click)="scrollToNews()" onclick="document.querySelector('#news')?.scrollIntoView({ behavior: 'smooth' })">Noticias <span class="emoji">📰</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">¡Lo que ofrecemos! <span class="emoji">🌟</span></h2>
+      <div class="feature-cards">
+        <div class="feature-card" *ngFor="let card of featureCards; trackBy: trackByFeatureCard">
+          <div class="feature-icon">
+            <span class="emoji">{{ card.emoji }}</span>
+          </div>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section class="news-section" id="news">
+    <div class="container">
+      <h2 class="section-title">Últimas Noticias <span class="emoji">📰</span></h2>
+      <div class="news-container" *ngIf="newsItems.length > 0; else newsErrorTemplate">
+        <button class="scroll-btn scroll-left" (click)="scrollLeft()" aria-label="Scroll Left">
+          <i class="material-icons">chevron_left</i>
+        </button>
+        <div class="news-track" #newsTrack>
+          <div class="news-card" *ngFor="let noticia of newsItems; trackBy: trackByFn">
+            <div class="news-image" (click)="mostrarImagen(noticia)">
+              <img [src]="noticia.imagen" alt="{{ noticia.titulo }}" (error)="handleImageError($event)" />
+              <span class="news-date">{{ formatDate(noticia.fechaCreacion) }}</span>
+            </div>
+            <div class="news-content">
+              <h3 class="news-title">{{ noticia.titulo }}</h3>
+              <p class="news-excerpt">{{ noticia.contenido }}</p>
+              <div class="news-actions">
+                <button class="btn-action1" (click)="mostrarImagen(noticia)">
+                  <i class="material-icons">visibility</i>
+                  {{ noticia.action }}
+                </button>
+                <button class="btn-like" (click)="darLike(noticia.id)" [disabled]="!isAuthenticated">
+                  <i class="material-icons">{{ noticia.likedBy?.includes(currentUserId) ? 'favorite' : 'favorite_border' }}</i>
+                  <span>{{ noticia.likedBy?.length || 0 }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="scroll-btn scroll-right" (click)="scrollRight()" aria-label="Scroll Right">
+          <i class="material-icons">chevron_right</i>
+        </button>
+      </div>
+      <ng-template #newsErrorTemplate>
+        <div class="news-error">
+          <p>No se pudieron cargar las noticias. Mostrando contenido estático.</p>
+          <div class="news-container">
+            <div class="news-track">
+              <div class="news-card" *ngFor="let noticia of staticNews; trackBy: trackByFn">
+                <div class="news-image" (click)="mostrarImagen(noticia)">
+                  <img [src]="noticia.imagen" alt="{{ noticia.titulo }}" (error)="handleImageError($event)" />
+                  <span class="news-date">{{ formatDate(noticia.fechaCreacion) }}</span>
+                </div>
+                <div class="news-content">
+                  <h3 class="news-title">{{ noticia.titulo }}</h3>
+                  <p class="news-excerpt">{{ noticia.contenido }}</p>
+                  <div class="news-actions">
+                    <button class="btn-action" (click)="mostrarImagen(noticia)">
+                      <i class="material-icons">visibility</i> {{ noticia.action }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+  <h2>¿Qué es EduPortal? <span class="emoji">👩‍🏫</span></h2>
+  <p>EduPortal es una plataforma innovadora creada por estudiantes para transformar la gestión académica.</p>
+  <h3>Nuestros Recursos</h3>
+  <p>Contamos con un equipo de desarrollo estudiantil, infraestructura tecnológica avanzada (servidores y bases de datos) y la colaboración de instituciones educativas.</p>
+  <ul>
+    <li>Gestión centralizada de matrículas, cursos y horarios.</li>
+    <li>Comunicación fluida entre estudiantes y profesores.</li>
+    <li>Desarrollo continuo basado en tu feedback.</li>
+  </ul>
+</div>
+        <div class="about-image">
+          <img src="assets/img/IEI_PIC_780p.png" alt="Sobre Nosotros" />
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="partners-section" id="partners">
+  <div class="container">
+    <h2 class="section-title">Nuestros Socios <span class="emoji">🤝</span></h2>
+    <p class="section-subtitle">Colaboramos con instituciones educativas y expertos para ofrecer la mejor experiencia.</p>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <h3>Colegios</h3>
+        <p>Instituciones educativas que implementan EduPortal para optimizar la gestión académica.</p>
+      </div>
+      <div class="partner-card">
+        <h3>Equipo de Desarrollo</h3>
+        <p>Estudiantes innovadores que diseñan y mantienen la plataforma con pasión y expertise.</p>
+      </div>
+      <div class="partner-card">
+        <h3>Mentores Académicos</h3>
+        <p>Profesores y administrativos que guían la implementación y promueven la adopción.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="activities-section" id="activities">
+  <div class="container">
+    <h2 class="section-title">Lo Que Hacemos <span class="emoji">⚙️</span></h2>
+    <p class="section-subtitle">Nuestras actividades clave para garantizar una experiencia excepcional.</p>
+    <div class="activities-list">
+      <div class="activity-item">
+        <i class="material-icons">code</i>
+        <h3>Desarrollo de la Plataforma</h3>
+        <p>Creando una solución tecnológica intuitiva y confiable.</p>
+      </div>
+      <div class="activity-item">
+        <i class="material-icons">school</i>
+        <h3>Capacitación y Soporte</h3>
+        <p>Formación personalizada para administradores y profesores.</p>
+      </div>
+      <div class="activity-item">
+        <i class="material-icons">feedback</i>
+        <h3>Mejora Continua</h3>
+        <p>Escuchamos tus comentarios para optimizar la plataforma.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- Contact Us Section -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <h2 class="section-title">¡Contáctanos! <span class="emoji">📬</span></h2>
+    <p class="section-subtitle">Estamos aquí para responder tus preguntas. ¡Déjanos un mensaje!</p>
+    <div class="contact-content">
+      <div class="contact-form">
+        <div *ngIf="formEnviado" class="success-message">
+          <p>¡Mensaje enviado con éxito! Te contactaremos pronto.</p>
+        </div>
+        <form #contactForm="ngForm" (ngSubmit)="submitContactForm()">
+          <div class="form-group">
+            <label for="name">Nombre Completo <span class="required">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              [(ngModel)]="contactData.name"
+              required
+              placeholder="Ingresa tu nombre"
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo Electrónico <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="contactData.email"
+              required
+              email
+              placeholder="Ingresa tu correo"
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="subject">Asunto</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              [(ngModel)]="contactData.subject"
+              placeholder="¿Cuál es el motivo de tu mensaje?"
+              class="form-control"
+            />
+          </div>
+          <div class="form-group">
+            <label for="message">Mensaje <span class="required">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              [(ngModel)]="contactData.message"
+              required
+              placeholder="Escribe tu mensaje aquí"
+              class="form-control"
+              rows="5"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="!contactForm.valid">
+              Enviar Mensaje <span class="emoji">✈️</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <div class="earth-container">
+            <div class="earth">
+              <div class="earth-loader">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                  <path
+                    transform="translate(100 100)"
+                    d="M29.4,-17.4C33.1,1.8,27.6,16.1,11.5,31.6C-4.7,47,-31.5,63.6,-43,56C-54.5,48.4,-50.7,16.6,-41,-10.9C-31.3,-38.4,-15.6,-61.5,-1.4,-61C12.8,-60.5,25.7,-36.5,29.4,-17.4Z"
+                    fill="#7CC133"
+                  ></path>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                  <path
+                    transform="translate(100 100)"
+                    d="M31.7,-55.8C40.3,-50,45.9,-39.9,49.7,-29.8C53.5,-19.8,55.5,-9.9,53.1,-1.4C50.6,7.1,43.6,14.1,41.8,27.6C40.1,41.1,43.4,61.1,37.3,67C31.2,72.9,15.6,64.8,1.5,62.2C-12.5,59.5,-25,62.3,-31.8,56.7C-38.5,51.1,-39.4,37.2,-49.3,26.3C-59.1,15.5,-78,7.7,-77.6,0.2C-77.2,-7.2,-57.4,-14.5,-49.3,-28.4C-41.2,-42.4,-44.7,-63,-38.5,-70.1C-32.2,-77.2,-16.1,-70.8,-2.3,-66.9C11.6,-63,23.1,-61.5,31.7,-55.8Z"
+                    fill="#7CC133"
+                  ></path>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                  <path
+                    transform="translate(100 100)"
+                    d="M30.6,-49.2C42.5,-46.1,57.1,-43.7,67.6,-35.7C78.1,-27.6,84.6,-13.8,80.3,-2.4C76.1,8.9,61.2,17.8,52.5,29.1C43.8,40.3,41.4,53.9,33.7,64C26,74.1,13,80.6,2.2,76.9C-8.6,73.1,-17.3,59,-30.6,52.1C-43.9,45.3,-61.9,45.7,-74.1,38.2C-86.4,30.7,-92.9,15.4,-88.6,2.5C-84.4,-10.5,-69.4,-20.9,-60.7,-34.6C-52.1,-48.3,-49.8,-65.3,-40.7,-70C-31.6,-74.8,-15.8,-67.4,-3.2,-61.8C9.3,-56.1,18.6,-52.3,30.6,-49.2Z"
+                    fill="#7CC133"
+                  ></path>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                  <path
+                    transform="translate(100 100)"
+                    d="M39.4,-66C48.6,-62.9,51.9,-47.4,52.9,-34.3C53.8,-21.3,52.4,-10.6,54.4,1.1C56.3,12.9,61.7,25.8,57.5,33.2C53.2,40.5,39.3,42.3,28.2,46C17,49.6,8.5,55.1,1.3,52.8C-5.9,50.5,-11.7,40.5,-23.6,37.2C-35.4,34,-53.3,37.5,-62,32.4C-70.7,27.4,-70.4,13.7,-72.4,-1.1C-74.3,-15.9,-78.6,-31.9,-73.3,-43C-68.1,-54.2,-53.3,-60.5,-39.5,-60.9C-25.7,-61.4,-12.9,-56,1.1,-58C15.1,-59.9,30.2,-69.2,39.4,-66Z"
+                    fill="#7CC133"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <h3>{{ institutionName }}</h3>
+          <p>¡Explora, aprende y crece con nosotros! 🌟</p>
+        </div>
+        <div class="footer-links">
+         
+         
+          <div class="footer-column">
+            <h4>Contáctanos</h4>
+            <ul class="contact-info">
+              <li><i class="material-icons">location_on</i> Av. Escuela #123, Ciudad</li>
+              <li><i class="material-icons">phone</i> (123) 456-7890</li>
+              <li><i class="material-icons">email</i> <a href="mailto:info@hobocolegio.edu">info@hobocolegio.edu</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© {{ getCurrentYear() }} {{ institutionName }} - Todos los derechos reservados 🌈</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/share/167YekEgUj/" aria-label="Facebook" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://x.com/herrera_ar42843?t=h2JZQp9OzfWyd04gEED4sg&s=09" aria-label="Twitter" class="social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/luisabyzou?utm_source=qr&igsh=MXVnaW9jN3M3a25pbQ==" aria-label="Instagram" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@springAby" aria-label="YouTube" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

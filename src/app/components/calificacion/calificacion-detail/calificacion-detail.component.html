@@ -1,0 +1,123 @@
+<div *ngIf="loading" class="flex flex-col items-center text-center my-5">
+  <div class="spinner-border animate-spin inline-block w-8 h-8 border-4 rounded-full" role="status">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+  <p class="mt-2">Cargando detalles...</p>
+</div>
+
+<div *ngIf="error" class="alert alert-danger" role="alert">
+  {{ error }}
+</div>
+
+<div *ngIf="calificacion" class="container">
+  <div class="print-content apa-report" id="print-content">
+    <header class="header">
+      <h1>Boletín de Calificación</h1>
+    </header>
+
+    <div class="student-info">
+      <p><strong>{{ calificacion.estudiante.nombres }} {{ calificacion.estudiante.apellidos }}</strong></p>
+      <p>{{ calificacion.curricular.docenteNivelDetalleCurso.nivelDetalleCurso.curso.descripcion }}</p>
+      <p>{{ calificacion.fechaRegistro | date: 'longDate' }}</p>
+    </div>
+
+    <div class="summary">
+      <h4>Resumen</h4>
+      <p>
+        El presente documento certifica que el estudiante {{ calificacion.estudiante.nombres }} {{ calificacion.estudiante.apellidos }}
+        ha obtenido una calificación de <strong>{{ calificacion.nota }}</strong> en la asignatura
+        <strong>{{ calificacion.curricular.descripcion }}</strong>, correspondiente al curso
+        {{ calificacion.curricular.docenteNivelDetalleCurso.nivelDetalleCurso.curso.descripcion }}.
+      </p>
+    </div>
+
+    <div class="content-grid">
+      <!-- Información del Estudiante -->
+      <section class="section">
+        <h4>Información del Estudiante</h4>
+        <table class="data-table">
+          <tr>
+            <th>Nombre completo:</th>
+            <td>{{ calificacion.estudiante.nombres }} {{ calificacion.estudiante.apellidos }}</td>
+          </tr>
+          <tr>
+            <th>Documento de identidad:</th>
+            <td>{{ calificacion.estudiante.documentoIdentidad }}</td>
+          </tr>
+          <tr>
+            <th>Fecha de nacimiento:</th>
+            <td>{{ calificacion.estudiante.fechaNacimiento | date: 'longDate' }}</td>
+          </tr>
+          <tr>
+            <th>Sexo:</th>
+            <td>{{ calificacion.estudiante.sexo }}</td>
+          </tr>
+          <tr>
+            <th>Ciudad:</th>
+            <td>{{ calificacion.estudiante.ciudad }}</td>
+          </tr>
+          <tr>
+            <th>Dirección:</th>
+            <td>{{ calificacion.estudiante.direccion }}</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Información Académica -->
+      <section class="section">
+        <h4>Información Académica</h4>
+        <table class="data-table">
+          <tr>
+            <th>Asignatura:</th>
+            <td>{{ calificacion.curricular.descripcion }}</td>
+          </tr>
+          <tr>
+            <th>Calificación:</th>
+            <td><strong>{{ calificacion.nota }}</strong></td>
+          </tr>
+          <tr>
+            <th>Curso:</th>
+            <td>{{ calificacion.curricular.docenteNivelDetalleCurso.nivelDetalleCurso.curso.descripcion }}</td>
+          </tr>
+          <tr>
+            <th>Estado del curso:</th>
+            <td>{{ calificacion.curricular.docenteNivelDetalleCurso.nivelDetalleCurso.curso.activo ? 'Activo' : 'Inactivo' }}</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Información del Docente -->
+      <section class="section">
+        <h4>Información del Docente</h4>
+        <table class="data-table">
+          <tr>
+            <th>Nombre del docente:</th>
+            <td>{{ calificacion.curricular.docenteNivelDetalleCurso.docente.nombres }} {{ calificacion.curricular.docenteNivelDetalleCurso.docente.apellidos }}</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- Información de Registro -->
+      <section class="section">
+        <h4>Información de Registro</h4>
+        <table class="data-table">
+          <tr>
+            <th>ID de calificación:</th>
+            <td>{{ calificacion.idCalificacion }}</td>
+          </tr>
+          <tr>
+            <th>Fecha de registro:</th>
+            <td>{{ calificacion.fechaRegistro | date: 'longDate' }}</td>
+          </tr>
+        </table>
+      </section>
+    </div>
+
+    <div class="page-number">1</div>
+  </div>
+
+  <div class="text-center my-4">
+    <button class="btn btn-print" (click)="printPDF()">Imprimir PDF</button>
+    <a class="btn btn-back" [routerLink]="['/calificaciones']">Volver a la lista</a>
+  </div>
+</div>
